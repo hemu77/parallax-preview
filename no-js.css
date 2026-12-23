@@ -1,0 +1,18 @@
+/* Loaded only when scripts are off. Everything is ordinary text, in order. */
+.needs-js{display:none!important}
+.no-js{display:block!important}
+.shell.app{height:auto!important;overflow:visible!important}
+.sim-scene{overflow:visible!important}
+.sim-line{position:static!important;padding:22px 24px 4px;max-width:none!important}
+/* The home page: the journey as sections of text, one under the other. */
+.shell.home .top{position:static!important}
+.journey{height:auto!important;padding:48px var(--edge) 72px;max-width:760px}
+.j-stage{position:static!important;background:none!important;overflow:visible!important}
+.j-picture{display:none}
+.j-stop::before{display:none}
+.j-stop,.j-sign{position:static!important;opacity:1!important;transform:none!important;width:auto!important;height:auto!important;margin:0 0 56px!important;pointer-events:auto!important}
+.j-stop h2.sr{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font-size:30px;line-height:34px}
+.j-folders{margin-top:16px}.j-folders li{position:static;color:inherit;text-align:left;font-size:17px;line-height:26px;padding:0}.j-folders li::after{display:none}
+.j-folders b,.j-folders em{display:inline;font:inherit;color:inherit}.j-folders em::before{content:", "}
+.j-sign{padding:20px!important;border:1px solid #262c35}.j-sign pre{white-space:pre-wrap;line-height:28px}
+.j-sign ins,.j-sign del{display:block!important}.j-sign del::before{content:"- "}.j-sign ins::before{content:"+ "}

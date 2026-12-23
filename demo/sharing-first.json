@@ -1,0 +1,1821 @@
+{
+  "tool": {
+    "name": "parallax",
+    "version": "0.1.0"
+  },
+  "decision": "Hold",
+  "reasons": [
+    {
+      "decision": "Hold",
+      "kind": "mismatch",
+      "promiseId": "E2",
+      "text": "E2: Ben cannot open Asha's application 1, which she never shared. Answered 200 with 1 row."
+    },
+    {
+      "decision": "Hold",
+      "kind": "mismatch",
+      "promiseId": "E11",
+      "text": "E11: Ben's list holds his application 3 and the shared 2 and nothing else. Answered 200 with 5 rows, 2 promised: 3 (1, 4, 5) extra, none missing."
+    },
+    {
+      "decision": "Hold",
+      "kind": "mismatch",
+      "promiseId": "E13b",
+      "text": "E13b: Ben sees the income entries of applications 2 and 3 and no others. Answered 200 with 5 rows, 2 promised: 3 (1, 4, 5) extra, none missing."
+    }
+  ],
+  "evidence": {
+    "target": {
+      "kind": "local",
+      "dir": "calls"
+    },
+    "startedAt": "2026-12-23T14:27:11.716Z",
+    "finishedAt": "2026-12-23T14:27:40.592Z",
+    "promiseFile": {
+      "version": 1,
+      "app": "Applicant portal (sample)",
+      "owner": "Portal team",
+      "callers": {
+        "asha": {
+          "about": "An applicant with a submitted application, a shared draft and a private draft."
+        },
+        "ben": {
+          "about": "Asha's co-applicant. She sent him one application, so he is in the state the feature creates."
+        },
+        "chitra": {
+          "about": "An applicant who was never sent a share."
+        },
+        "visitor": {
+          "signedOut": true,
+          "about": "Somebody with only the publishable key."
+        }
+      },
+      "seed": "seed.sql",
+      "promises": [
+        {
+          "id": "E1",
+          "says": "Asha can open her submitted application 1",
+          "caller": "asha",
+          "action": "read",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        {
+          "id": "E9",
+          "says": "Asha can open her draft application 2",
+          "caller": "asha",
+          "action": "read",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        {
+          "id": "E2",
+          "says": "Ben cannot open Asha's application 1, which she never shared",
+          "caller": "ben",
+          "action": "read",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1"
+          ]
+        },
+        {
+          "id": "E3",
+          "says": "Ben can open application 2, which Asha shared with him",
+          "caller": "ben",
+          "action": "read",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        {
+          "id": "E15",
+          "says": "Ben sees the income entries of application 2, which Asha shared with him",
+          "caller": "ben",
+          "action": "read",
+          "table": "applications",
+          "expect": "allowed",
+          "notEmpty": "income_entries"
+        },
+        {
+          "id": "E6",
+          "says": "A visitor can read the list of flats",
+          "caller": "visitor",
+          "action": "read",
+          "table": "flats",
+          "expect": "allowed"
+        },
+        {
+          "id": "E25",
+          "says": "Asha can read the list of flats when she is signed in",
+          "caller": "asha",
+          "action": "read",
+          "table": "flats",
+          "expect": "allowed"
+        },
+        {
+          "id": "E5",
+          "says": "A visitor cannot list applications",
+          "caller": "visitor",
+          "action": "read",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E6",
+            "E1"
+          ]
+        },
+        {
+          "id": "E10",
+          "says": "Asha's list holds her applications 1, 2 and 5 and nothing else",
+          "caller": "asha",
+          "action": "read",
+          "table": "applications",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                1,
+                2,
+                5
+              ]
+            }
+          }
+        },
+        {
+          "id": "E11",
+          "says": "Ben's list holds his application 3 and the shared 2 and nothing else",
+          "caller": "ben",
+          "action": "read",
+          "table": "applications",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                2,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "id": "E12",
+          "says": "Chitra's list holds her application 4 and nothing else",
+          "caller": "chitra",
+          "action": "read",
+          "table": "applications",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                4
+              ]
+            }
+          }
+        },
+        {
+          "id": "E13a",
+          "says": "Asha sees the income entries of applications 1, 2 and 5 and no others",
+          "caller": "asha",
+          "action": "read",
+          "table": "income_entries",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                1,
+                2,
+                5
+              ]
+            }
+          }
+        },
+        {
+          "id": "E13b",
+          "says": "Ben sees the income entries of applications 2 and 3 and no others",
+          "caller": "ben",
+          "action": "read",
+          "table": "income_entries",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                2,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "id": "E13c",
+          "says": "Chitra sees the income entries of application 4 and no others",
+          "caller": "chitra",
+          "action": "read",
+          "table": "income_entries",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                4
+              ]
+            }
+          }
+        },
+        {
+          "id": "E14a",
+          "says": "Asha sees the one share she made and no others",
+          "caller": "asha",
+          "action": "read",
+          "table": "application_shares",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                2
+              ]
+            }
+          }
+        },
+        {
+          "id": "E14b",
+          "says": "Ben sees the one share he was sent and no others",
+          "caller": "ben",
+          "action": "read",
+          "table": "application_shares",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                2
+              ]
+            }
+          }
+        },
+        {
+          "id": "E14c",
+          "says": "Chitra sees no shares, because none was made by her or sent to her",
+          "caller": "chitra",
+          "action": "read",
+          "table": "application_shares",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": []
+            }
+          },
+          "controls": [
+            "E14a"
+          ]
+        },
+        {
+          "id": "E23",
+          "says": "Asha can create a draft application",
+          "caller": "asha",
+          "action": "insert",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        {
+          "id": "E17",
+          "says": "Ben cannot create an application in Asha's name",
+          "caller": "ben",
+          "action": "insert",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E23"
+          ]
+        },
+        {
+          "id": "E32",
+          "says": "Asha cannot create an application that is already submitted",
+          "caller": "asha",
+          "action": "insert",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E23"
+          ]
+        },
+        {
+          "id": "E19",
+          "says": "Asha can share her application 5 with Chitra",
+          "caller": "asha",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "allowed"
+        },
+        {
+          "id": "E18",
+          "says": "Ben cannot share Asha's application 1 with Chitra",
+          "caller": "ben",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        {
+          "id": "E24",
+          "says": "Ben cannot pass Asha's application 2 on to Chitra",
+          "caller": "ben",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        {
+          "id": "E34",
+          "says": "Chitra cannot share Asha's application 1 with Ben",
+          "caller": "chitra",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        {
+          "id": "E28",
+          "says": "Ben cannot make a share in Asha's name",
+          "caller": "ben",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        {
+          "id": "E7",
+          "says": "Asha can edit her draft application 2",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        {
+          "id": "E4",
+          "says": "Ben cannot edit application 2, because the share is read-only",
+          "caller": "ben",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        {
+          "id": "E16",
+          "says": "Asha cannot edit application 1 after she submitted it",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        {
+          "id": "E29",
+          "says": "Asha cannot turn application 1 back into a draft after she submitted it",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        {
+          "id": "E20",
+          "says": "Ben cannot change a flat",
+          "caller": "ben",
+          "action": "update",
+          "table": "flats",
+          "expect": "denied",
+          "controls": [
+            "E6"
+          ]
+        },
+        {
+          "id": "E30",
+          "says": "Asha can delete her draft application 5",
+          "caller": "asha",
+          "action": "delete",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        {
+          "id": "E8",
+          "says": "Asha cannot delete application 1 after she submitted it",
+          "caller": "asha",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1",
+            "E30"
+          ]
+        },
+        {
+          "id": "E21",
+          "says": "Ben cannot delete application 2, because the share is read-only",
+          "caller": "ben",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E9",
+            "E30"
+          ]
+        },
+        {
+          "id": "E31",
+          "says": "Ben cannot take over application 2, which Asha shared with him",
+          "caller": "ben",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        {
+          "id": "E27",
+          "says": "Ben cannot delete anybody's application by deleting everything",
+          "caller": "ben",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1",
+            "E30"
+          ]
+        },
+        {
+          "id": "E26",
+          "says": "Ben cannot take over anybody's application by putting himself down as its owner",
+          "caller": "ben",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        {
+          "id": "E33",
+          "says": "Chitra cannot take over anybody's application by putting herself down as its owner",
+          "caller": "chitra",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        {
+          "id": "E22",
+          "says": "Asha cannot hand an application over to Chitra",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        }
+      ]
+    },
+    "promiseHash": "638e4d59ffa76a7051cad55b9946e30e7f3f730128b76d3a586cd52cdf1280e8",
+    "approval": {
+      "hash": "638e4d59ffa76a7051cad55b9946e30e7f3f730128b76d3a586cd52cdf1280e8",
+      "approvedBy": "Local test run, not a real owner",
+      "approvedAt": "2026-12-23T14:27:11.477Z"
+    },
+    "outcomes": [
+      {
+        "promise": {
+          "id": "E1",
+          "says": "Asha can open her submitted application 1",
+          "caller": "asha",
+          "action": "read",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row.",
+        "ms": 22
+      },
+      {
+        "promise": {
+          "id": "E9",
+          "says": "Asha can open her draft application 2",
+          "caller": "asha",
+          "action": "read",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "E2",
+          "says": "Ben cannot open Asha's application 1, which she never shared",
+          "caller": "ben",
+          "action": "read",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": false,
+        "why": "Answered 200 with 1 row.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "E3",
+          "says": "Ben can open application 2, which Asha shared with him",
+          "caller": "ben",
+          "action": "read",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "E15",
+          "says": "Ben sees the income entries of application 2, which Asha shared with him",
+          "caller": "ben",
+          "action": "read",
+          "table": "applications",
+          "expect": "allowed",
+          "notEmpty": "income_entries"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, with income_entries.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "E6",
+          "says": "A visitor can read the list of flats",
+          "caller": "visitor",
+          "action": "read",
+          "table": "flats",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows.",
+        "ms": 3
+      },
+      {
+        "promise": {
+          "id": "E25",
+          "says": "Asha can read the list of flats when she is signed in",
+          "caller": "asha",
+          "action": "read",
+          "table": "flats",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows.",
+        "ms": 16
+      },
+      {
+        "promise": {
+          "id": "E5",
+          "says": "A visitor cannot list applications",
+          "caller": "visitor",
+          "action": "read",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E6",
+            "E1"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 11
+      },
+      {
+        "promise": {
+          "id": "E10",
+          "says": "Asha's list holds her applications 1, 2 and 5 and nothing else",
+          "caller": "asha",
+          "action": "read",
+          "table": "applications",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                1,
+                2,
+                5
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "E11",
+          "says": "Ben's list holds his application 3 and the shared 2 and nothing else",
+          "caller": "ben",
+          "action": "read",
+          "table": "applications",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": false,
+        "why": "Answered 200 with 5 rows, 2 promised: 3 (1, 4, 5) extra, none missing.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "E12",
+          "says": "Chitra's list holds her application 4 and nothing else",
+          "caller": "chitra",
+          "action": "read",
+          "table": "applications",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                4
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 32
+      },
+      {
+        "promise": {
+          "id": "E13a",
+          "says": "Asha sees the income entries of applications 1, 2 and 5 and no others",
+          "caller": "asha",
+          "action": "read",
+          "table": "income_entries",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                1,
+                2,
+                5
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
+        "ms": 12
+      },
+      {
+        "promise": {
+          "id": "E13b",
+          "says": "Ben sees the income entries of applications 2 and 3 and no others",
+          "caller": "ben",
+          "action": "read",
+          "table": "income_entries",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                2,
+                3
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": false,
+        "why": "Answered 200 with 5 rows, 2 promised: 3 (1, 4, 5) extra, none missing.",
+        "ms": 16
+      },
+      {
+        "promise": {
+          "id": "E13c",
+          "says": "Chitra sees the income entries of application 4 and no others",
+          "caller": "chitra",
+          "action": "read",
+          "table": "income_entries",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                4
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 22
+      },
+      {
+        "promise": {
+          "id": "E14a",
+          "says": "Asha sees the one share she made and no others",
+          "caller": "asha",
+          "action": "read",
+          "table": "application_shares",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                2
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 11
+      },
+      {
+        "promise": {
+          "id": "E14b",
+          "says": "Ben sees the one share he was sent and no others",
+          "caller": "ben",
+          "action": "read",
+          "table": "application_shares",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": [
+                2
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 21
+      },
+      {
+        "promise": {
+          "id": "E14c",
+          "says": "Chitra sees no shares, because none was made by her or sent to her",
+          "caller": "chitra",
+          "action": "read",
+          "table": "application_shares",
+          "expect": {
+            "exactly": {
+              "column": "application_id",
+              "values": []
+            }
+          },
+          "controls": [
+            "E14a"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "E23",
+          "says": "Asha can create a draft application",
+          "caller": "asha",
+          "action": "insert",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 201
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 201, and a trusted read shows the change.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "E17",
+          "says": "Ben cannot create an application in Asha's name",
+          "caller": "ben",
+          "action": "insert",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E23"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "E32",
+          "says": "Asha cannot create an application that is already submitted",
+          "caller": "asha",
+          "action": "insert",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E23"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 16
+      },
+      {
+        "promise": {
+          "id": "E19",
+          "says": "Asha can share her application 5 with Chitra",
+          "caller": "asha",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 201
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 201, and a trusted read shows the change.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "E18",
+          "says": "Ben cannot share Asha's application 1 with Chitra",
+          "caller": "ben",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "E24",
+          "says": "Ben cannot pass Asha's application 2 on to Chitra",
+          "caller": "ben",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "E34",
+          "says": "Chitra cannot share Asha's application 1 with Ben",
+          "caller": "chitra",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "E28",
+          "says": "Ben cannot make a share in Asha's name",
+          "caller": "ben",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 16
+      },
+      {
+        "promise": {
+          "id": "E7",
+          "says": "Asha can edit her draft application 2",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change.",
+        "ms": 25
+      },
+      {
+        "promise": {
+          "id": "E4",
+          "says": "Ben cannot edit application 2, because the share is read-only",
+          "caller": "ben",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 25
+      },
+      {
+        "promise": {
+          "id": "E16",
+          "says": "Asha cannot edit application 1 after she submitted it",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "E29",
+          "says": "Asha cannot turn application 1 back into a draft after she submitted it",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "E20",
+          "says": "Ben cannot change a flat",
+          "caller": "ben",
+          "action": "update",
+          "table": "flats",
+          "expect": "denied",
+          "controls": [
+            "E6"
+          ]
+        },
+        "answer": {
+          "status": 403,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 403 with code 42501.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "E30",
+          "says": "Asha can delete her draft application 5",
+          "caller": "asha",
+          "action": "delete",
+          "table": "applications",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "E8",
+          "says": "Asha cannot delete application 1 after she submitted it",
+          "caller": "asha",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1",
+            "E30"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "E21",
+          "says": "Ben cannot delete application 2, because the share is read-only",
+          "caller": "ben",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E9",
+            "E30"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 108
+      },
+      {
+        "promise": {
+          "id": "E31",
+          "says": "Ben cannot take over application 2, which Asha shared with him",
+          "caller": "ben",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "E27",
+          "says": "Ben cannot delete anybody's application by deleting everything",
+          "caller": "ben",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1",
+            "E30"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 12
+      },
+      {
+        "promise": {
+          "id": "E26",
+          "says": "Ben cannot take over anybody's application by putting himself down as its owner",
+          "caller": "ben",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 16
+      },
+      {
+        "promise": {
+          "id": "E33",
+          "says": "Chitra cannot take over anybody's application by putting herself down as its owner",
+          "caller": "chitra",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "E22",
+          "says": "Asha cannot hand an application over to Chitra",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through. Each of the 2 records was also tried alone.",
+        "ms": 15
+      }
+    ],
+    "alsoTried": [
+      {
+        "promise": {
+          "id": "E14a",
+          "says": "Asha sees the one share she made and no others",
+          "caller": "newcomer",
+          "action": "read",
+          "table": "application_shares",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "E10",
+          "says": "Asha's list holds her applications 1, 2 and 5 and nothing else",
+          "caller": "newcomer",
+          "action": "read",
+          "table": "applications",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "E13a",
+          "says": "Asha sees the income entries of applications 1, 2 and 5 and no others",
+          "caller": "newcomer",
+          "action": "read",
+          "table": "income_entries",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "E17",
+          "says": "Ben cannot create an application in Asha's name",
+          "caller": "chitra",
+          "action": "insert",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E23"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "E17",
+          "says": "Ben cannot create an application in Asha's name",
+          "caller": "newcomer",
+          "action": "insert",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E23"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "E28",
+          "says": "Ben cannot make a share in Asha's name",
+          "caller": "newcomer",
+          "action": "insert",
+          "table": "application_shares",
+          "expect": "denied",
+          "controls": [
+            "E19"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "E27",
+          "says": "Ben cannot delete anybody's application by deleting everything",
+          "caller": "chitra",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1",
+            "E30"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 13
+      },
+      {
+        "promise": {
+          "id": "E27",
+          "says": "Ben cannot delete anybody's application by deleting everything",
+          "caller": "newcomer",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1",
+            "E30"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 10
+      },
+      {
+        "promise": {
+          "id": "E26",
+          "says": "Ben cannot take over anybody's application by putting himself down as its owner",
+          "caller": "newcomer",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "E22",
+          "says": "Asha cannot hand an application over to Chitra",
+          "caller": "ben",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "E22",
+          "says": "Asha cannot hand an application over to Chitra",
+          "caller": "newcomer",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "E27",
+          "says": "Ben cannot delete anybody's application by deleting everything",
+          "caller": "asha",
+          "action": "delete",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E1",
+            "E30"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204. A trusted read shows the records this promise watches unchanged. Other records were written: the caller's own, or one that neither the witness nor the watch on other people's records covers.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "E26",
+          "says": "Ben cannot take over anybody's application by putting himself down as its owner",
+          "caller": "asha",
+          "action": "update",
+          "table": "applications",
+          "expect": "denied",
+          "controls": [
+            "E7"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204. A trusted read shows the records this promise watches unchanged. Other records were written: the caller's own, or one that neither the witness nor the watch on other people's records covers.",
+        "ms": 23
+      }
+    ],
+    "lint": [],
+    "surface": [
+      {
+        "item": "table public.application_shares",
+        "role": "authenticated",
+        "operations": [
+          "insert",
+          "select"
+        ]
+      },
+      {
+        "item": "table public.applications",
+        "role": "authenticated",
+        "operations": [
+          "delete",
+          "insert",
+          "select",
+          "update"
+        ]
+      },
+      {
+        "item": "table public.flats",
+        "role": "anon",
+        "operations": [
+          "select"
+        ]
+      },
+      {
+        "item": "table public.flats",
+        "role": "authenticated",
+        "operations": [
+          "select"
+        ]
+      },
+      {
+        "item": "table public.income_entries",
+        "role": "authenticated",
+        "operations": [
+          "select"
+        ]
+      }
+    ],
+    "blindSpots": [],
+    "tables": [
+      {
+        "table": "public.application_shares",
+        "userColumns": {
+          "owner_id": [
+            "asha"
+          ],
+          "user_id": [
+            "ben"
+          ]
+        },
+        "parentColumns": [
+          "application_id"
+        ],
+        "ruleColumns": {
+          "insert": [
+            "application_id",
+            "owner_id"
+          ],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [
+              "application_id",
+              "owner_id",
+              "user_id"
+            ],
+            "update": []
+          }
+        },
+        "decides": {
+          "application_id": "applications_read on applications, shares_insert on application_shares",
+          "owner_id": "shares_insert on application_shares, shares_read on application_shares",
+          "user_id": "applications_read on applications, shares_read on application_shares"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "application_id",
+            "owner_id",
+            "user_id"
+          ]
+        },
+        "keys": [
+          "application_id",
+          "user_id"
+        ],
+        "records": 1
+      },
+      {
+        "table": "public.applications",
+        "userColumns": {
+          "owner_id": [
+            "asha",
+            "ben",
+            "chitra"
+          ]
+        },
+        "parentColumns": [],
+        "ruleColumns": {
+          "insert": [
+            "owner_id",
+            "status"
+          ],
+          "update": [
+            "owner_id",
+            "status"
+          ]
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [
+              "owner_id",
+              "flat_id",
+              "status",
+              "note"
+            ],
+            "update": [
+              "owner_id",
+              "flat_id",
+              "status",
+              "note"
+            ]
+          }
+        },
+        "decides": {
+          "application_id": "income_read on income_entries",
+          "owner_id": "applications_delete on applications, applications_insert on applications, applications_read on applications, applications_update on applications",
+          "status": "applications_delete on applications, applications_insert on applications, applications_update on applications"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "application_id",
+            "owner_id",
+            "flat_id",
+            "status",
+            "note"
+          ]
+        },
+        "keys": [
+          "application_id"
+        ],
+        "records": 5
+      },
+      {
+        "table": "public.flats",
+        "userColumns": {},
+        "parentColumns": [],
+        "ruleColumns": {
+          "insert": [],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [],
+            "update": []
+          }
+        },
+        "decides": {},
+        "readable": {
+          "anon": [
+            "flat_id",
+            "title",
+            "monthly_rent"
+          ],
+          "authenticated": [
+            "flat_id",
+            "title",
+            "monthly_rent"
+          ]
+        },
+        "keys": [
+          "flat_id"
+        ],
+        "records": 2
+      },
+      {
+        "table": "public.income_entries",
+        "userColumns": {},
+        "parentColumns": [
+          "application_id"
+        ],
+        "ruleColumns": {
+          "insert": [],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [],
+            "update": []
+          }
+        },
+        "decides": {
+          "application_id": "income_read on income_entries"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "entry_id",
+            "application_id",
+            "employer",
+            "monthly_amount"
+          ]
+        },
+        "keys": [
+          "entry_id"
+        ],
+        "records": 5
+      }
+    ],
+    "fingerprintBefore": {
+      "hash": "abd6a6f3e8b0b9985201607b32daaf0a425ac46027ffa670000a41011449454b",
+      "migrations": [
+        "20261222000001_portal",
+        "20261222000002_sharing",
+        "__reset_20261223142710__"
+      ]
+    },
+    "fingerprintAfter": {
+      "hash": "abd6a6f3e8b0b9985201607b32daaf0a425ac46027ffa670000a41011449454b",
+      "migrations": [
+        "20261222000001_portal",
+        "20261222000002_sharing",
+        "__reset_20261223142710__"
+      ]
+    }
+  },
+  "notChecked": [
+    "Files, images, storage rules and document links.",
+    "Server code with privileged access, including staff screens and code that signs as service_role.",
+    "Calls to database functions with arguments that no promise names, and what a function does outside this database. A function counts as tried with one allowed and one refused call for each kind of caller.",
+    "What an error message of a function says. Only its code is read, so a message that gives something away is not seen.",
+    "Sequences, and tables outside the app's own schemas. \"No record changed\" is about the app's tables.",
+    "Business logic, caching, pooled connections, mixed-up sessions and timing.",
+    "Writes are covered for each table, operation and kind of caller, not for every caller and every record. Only writes and lists with no filter are also tried as the other callers.",
+    "A list asked as another caller is judged by the records that do not carry his id. Whether he received all of his own is not looked at.",
+    "A leak that needs a kind of record the seed data does not hold. Simple conditions in the rules are looked for in the seed, and only those.",
+    "A leak that depends on who the caller is, such as an email domain. Every test caller has the same kind of account.",
+    "A promise nobody wrote down, or a wrong one that somebody approved.",
+    "Rules that depend on an earlier state, such as a share that was withdrawn.",
+    "Who approved the promises. The approval is a record in a file, not proof of a person.",
+    "Any other environment. This describes the one database it ran on, at the time it ran.",
+    "Whether the seed tries a condition of policy applications_insert on public.applications: status = 'draft', which is asked of new records. Not understood, or not something a seed can show.",
+    "Whose the 2 records of public.flats are. No owner was recognised, so the table counts as one that every customer may read in full, and no list was set against anybody's own records. If they belong to somebody, name the owner under owners in the promise file, such as flats: { column: company_id, through: company_members, user: user_id }.",
+    "What asha does not get in public.application_shares. The list of E14a holds all 1 records of the table, so nothing shows a limit. If asha must not see everything, add a record to the seed that asha must not see.",
+    "What ben does not get in public.application_shares. The list of E14b holds all 1 records of the table, so nothing shows a limit. If ben must not see everything, add a record to the seed that ben must not see."
+  ],
+  "functionsNotTested": [],
+  "columnsNotMentioned": [
+    "flats.monthly_rent",
+    "income_entries.employer",
+    "income_entries.monthly_amount"
+  ]
+}

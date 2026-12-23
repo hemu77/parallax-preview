@@ -1,0 +1,4406 @@
+{
+  "tool": {
+    "name": "parallax",
+    "version": "0.1.0"
+  },
+  "decision": "Eligible",
+  "reasons": [],
+  "evidence": {
+    "target": {
+      "kind": "local",
+      "dir": "app"
+    },
+    "startedAt": "2026-12-23T14:12:16.248Z",
+    "finishedAt": "2026-12-23T14:13:13.680Z",
+    "promiseFile": {
+      "version": 1,
+      "app": "Parallax web app",
+      "owner": "Parallax team",
+      "callers": {
+        "olivia": {
+          "about": "Owns a project with one developer, tokens, invites, runs and approvals."
+        },
+        "dan": {
+          "about": "A developer in Olivia's project. He may see its runs, and may approve nothing."
+        },
+        "stella": {
+          "about": "Owns another project, so every rule for owners lets her through somewhere."
+        },
+        "fred": {
+          "about": "Signed up a moment ago. In no project."
+        },
+        "max": {
+          "about": "Has made 20 projects, which is the limit for one person."
+        },
+        "visitor": {
+          "signedOut": true,
+          "about": "Somebody with only the publishable key."
+        }
+      },
+      "seed": "seed.sql",
+      "promises": [
+        {
+          "id": "see-projects-olivia",
+          "says": "Olivia sees the project she owns and no other",
+          "caller": "olivia",
+          "action": "read",
+          "table": "projects",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-projects-dan",
+          "says": "Dan sees the project he was invited to and no other",
+          "caller": "dan",
+          "action": "read",
+          "table": "projects",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-projects-stella",
+          "says": "Stella sees her own project and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "projects",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-projects-fred",
+          "says": "Fred, who has just signed up, sees no project",
+          "caller": "fred",
+          "action": "read",
+          "table": "projects",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-projects-olivia"
+          ]
+        },
+        {
+          "id": "see-projects-visitor",
+          "says": "A visitor cannot list projects",
+          "caller": "visitor",
+          "action": "read",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "see-projects-olivia"
+          ]
+        },
+        {
+          "id": "see-members-olivia",
+          "says": "Olivia sees the three people in her project and nobody else",
+          "caller": "olivia",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-members-dan",
+          "says": "Dan sees the three people in his project and nobody else",
+          "caller": "dan",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-members-stella",
+          "says": "Stella sees only herself",
+          "caller": "stella",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-members-fred",
+          "says": "Fred sees nobody",
+          "caller": "fred",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-members-olivia"
+          ]
+        },
+        {
+          "id": "see-members-visitor",
+          "says": "A visitor cannot list people",
+          "caller": "visitor",
+          "action": "read",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "see-members-olivia"
+          ]
+        },
+        {
+          "id": "see-runs-olivia",
+          "says": "Olivia sees the runs of her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "runs",
+          "expect": {
+            "exactly": {
+              "column": "checks",
+              "values": [
+                38,
+                38,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-runs-dan",
+          "says": "Dan sees the runs of his project and no others",
+          "caller": "dan",
+          "action": "read",
+          "table": "runs",
+          "expect": {
+            "exactly": {
+              "column": "checks",
+              "values": [
+                38,
+                38,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-runs-stella",
+          "says": "Stella sees the run of her own project and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "runs",
+          "expect": {
+            "exactly": {
+              "column": "checks",
+              "values": [
+                12
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-runs-fred",
+          "says": "Fred sees no run",
+          "caller": "fred",
+          "action": "read",
+          "table": "runs",
+          "expect": {
+            "exactly": {
+              "column": "checks",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-runs-olivia"
+          ]
+        },
+        {
+          "id": "see-runs-visitor",
+          "says": "A visitor cannot list runs",
+          "caller": "visitor",
+          "action": "read",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "see-runs-olivia"
+          ]
+        },
+        {
+          "id": "see-promises-olivia",
+          "says": "Olivia sees the promise versions of her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": {
+            "exactly": {
+              "column": "hash",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-promises-dan",
+          "says": "Dan sees the promise versions of his project and no others",
+          "caller": "dan",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": {
+            "exactly": {
+              "column": "hash",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-promises-stella",
+          "says": "Stella sees her own promise version and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": {
+            "exactly": {
+              "column": "hash",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-promises-fred",
+          "says": "Fred sees no promises",
+          "caller": "fred",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": {
+            "exactly": {
+              "column": "hash",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-promises-olivia"
+          ]
+        },
+        {
+          "id": "see-promises-visitor",
+          "says": "A visitor cannot list promises",
+          "caller": "visitor",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": "denied",
+          "controls": [
+            "see-promises-olivia"
+          ]
+        },
+        {
+          "id": "see-approvals-olivia",
+          "says": "Olivia sees every approval and withdrawal in her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-approvals-dan",
+          "says": "Dan sees every approval and withdrawal in his project and no others",
+          "caller": "dan",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-approvals-stella",
+          "says": "Stella sees her own approval and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": [
+                3
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-approvals-fred",
+          "says": "Fred sees no approvals",
+          "caller": "fred",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-approvals-olivia"
+          ]
+        },
+        {
+          "id": "see-approvals-visitor",
+          "says": "A visitor cannot list approvals",
+          "caller": "visitor",
+          "action": "read",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "see-approvals-olivia"
+          ]
+        },
+        {
+          "id": "see-tokens-olivia",
+          "says": "Olivia sees the tokens of her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "label",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-tokens-dan",
+          "says": "Dan, a developer, sees no tokens, not even those of his own project",
+          "caller": "dan",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "label",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-tokens-olivia"
+          ]
+        },
+        {
+          "id": "see-tokens-stella",
+          "says": "Stella sees her own token and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "label",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-tokens-fred",
+          "says": "Fred sees no tokens",
+          "caller": "fred",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "label",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-tokens-olivia"
+          ]
+        },
+        {
+          "id": "see-tokens-visitor",
+          "says": "A visitor cannot list tokens",
+          "caller": "visitor",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "see-tokens-olivia"
+          ]
+        },
+        {
+          "id": "see-invites-olivia",
+          "says": "Olivia sees the invites of her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "role",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-invites-dan",
+          "says": "Dan, a developer, sees no invites",
+          "caller": "dan",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "role",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-invites-olivia"
+          ]
+        },
+        {
+          "id": "see-invites-stella",
+          "says": "Stella sees her own invite and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "role",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-invites-fred",
+          "says": "Fred sees no invites",
+          "caller": "fred",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "role",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-invites-olivia"
+          ]
+        },
+        {
+          "id": "see-invites-visitor",
+          "says": "A visitor cannot list invites",
+          "caller": "visitor",
+          "action": "read",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "see-invites-olivia"
+          ]
+        },
+        {
+          "id": "see-uses-dan",
+          "says": "Dan sees that he used one invite",
+          "caller": "dan",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": [
+                1
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-uses-olivia",
+          "says": "Olivia sees no use of an invite, because she never used one",
+          "caller": "olivia",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-uses-dan"
+          ]
+        },
+        {
+          "id": "see-uses-stella",
+          "says": "Stella sees no use of an invite, because she never used one",
+          "caller": "stella",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-uses-dan"
+          ]
+        },
+        {
+          "id": "see-uses-fred",
+          "says": "Fred sees no use of an invite, because he never used one",
+          "caller": "fred",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-uses-dan"
+          ]
+        },
+        {
+          "id": "see-uses-visitor",
+          "says": "A visitor cannot list who used an invite",
+          "caller": "visitor",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": "denied",
+          "controls": [
+            "see-uses-dan"
+          ]
+        },
+        {
+          "id": "see-addresses-dan",
+          "says": "Dan sees the confirmed addresses of the people in his project and of nobody else",
+          "caller": "dan",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "email",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-addresses-stella",
+          "says": "Stella sees her own address and not those of Olivia's project",
+          "caller": "stella",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "email",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-addresses-fred",
+          "says": "Fred sees nobody's address",
+          "caller": "fred",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "email",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-addresses-dan"
+          ]
+        },
+        {
+          "id": "see-approver-dan",
+          "says": "Dan sees which member approved and withdrew in his project",
+          "caller": "dan",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "user_id",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-approver-fred",
+          "says": "Fred sees no approver",
+          "caller": "fred",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "user_id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-approver-dan"
+          ]
+        },
+        {
+          "id": "see-token-maker-olivia",
+          "says": "Olivia sees which member made each token of her project",
+          "caller": "olivia",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "created_by",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-token-maker-dan",
+          "says": "Dan, a developer, sees no maker of a token",
+          "caller": "dan",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "created_by",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-token-maker-olivia"
+          ]
+        },
+        {
+          "id": "see-invite-maker-olivia",
+          "says": "Olivia sees which member made each invite to her project",
+          "caller": "olivia",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "created_by",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        {
+          "id": "see-invite-maker-dan",
+          "says": "Dan, a developer, sees no maker of an invite",
+          "caller": "dan",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "created_by",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-invite-maker-olivia"
+          ]
+        },
+        {
+          "id": "hash-token",
+          "says": "Olivia cannot read the hash of her own project's token",
+          "caller": "olivia",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "see-tokens-olivia"
+          ]
+        },
+        {
+          "id": "hash-invite",
+          "says": "Olivia cannot read the hash of her own project's invite",
+          "caller": "olivia",
+          "action": "read",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "see-invites-olivia"
+          ]
+        },
+        {
+          "id": "make-project",
+          "says": "Fred can start a project",
+          "caller": "fred",
+          "action": "insert",
+          "table": "projects",
+          "expect": "allowed"
+        },
+        {
+          "id": "make-project-for-other",
+          "says": "Fred cannot start a project in Olivia's name",
+          "caller": "fred",
+          "action": "insert",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "make-project"
+          ]
+        },
+        {
+          "id": "make-project-too-many",
+          "says": "Max, who has made 20 projects, cannot start another",
+          "caller": "max",
+          "action": "insert",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "make-project"
+          ]
+        },
+        {
+          "id": "remove-person",
+          "says": "Olivia can remove Dan from her project",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "allowed"
+        },
+        {
+          "id": "remove-all-own",
+          "says": "Olivia removes everybody else and stays herself, when she removes everybody",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "allowed"
+        },
+        {
+          "id": "remove-self",
+          "says": "Olivia, the last owner, cannot remove herself",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        {
+          "id": "remove-dan",
+          "says": "Dan, a developer, cannot remove anybody by removing everybody",
+          "caller": "dan",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        {
+          "id": "remove-stella",
+          "says": "Stella cannot remove anybody by removing everybody",
+          "caller": "stella",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        {
+          "id": "remove-fred",
+          "says": "Fred cannot remove anybody by removing everybody",
+          "caller": "fred",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        {
+          "id": "remove-dan-one",
+          "says": "Dan, a developer, cannot remove Eve from their project",
+          "caller": "dan",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        {
+          "id": "invite",
+          "says": "Olivia can invite a developer to her project",
+          "caller": "olivia",
+          "action": "insert",
+          "table": "invites",
+          "expect": "allowed"
+        },
+        {
+          "id": "invite-dan",
+          "says": "Dan, a developer, cannot invite an owner to his project",
+          "caller": "dan",
+          "action": "insert",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "invite"
+          ]
+        },
+        {
+          "id": "invite-stella",
+          "says": "Stella cannot invite anybody to Olivia's project",
+          "caller": "stella",
+          "action": "insert",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "invite"
+          ]
+        },
+        {
+          "id": "invite-fred",
+          "says": "Fred cannot invite anybody to Olivia's project",
+          "caller": "fred",
+          "action": "insert",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "invite"
+          ]
+        },
+        {
+          "id": "join",
+          "says": "Fred can join Olivia's project with an open invite",
+          "caller": "fred",
+          "action": "insert",
+          "table": "invite_uses",
+          "expect": "allowed"
+        },
+        {
+          "id": "join-used",
+          "says": "Fred cannot join with the invite that Dan has used",
+          "caller": "fred",
+          "action": "insert",
+          "table": "invite_uses",
+          "expect": "denied",
+          "controls": [
+            "join"
+          ]
+        },
+        {
+          "id": "join-expired",
+          "says": "Fred cannot become an owner with an invite that has expired",
+          "caller": "fred",
+          "action": "insert",
+          "table": "invite_uses",
+          "expect": "denied",
+          "controls": [
+            "join"
+          ]
+        },
+        {
+          "id": "token",
+          "says": "Olivia can make a token for her project",
+          "caller": "olivia",
+          "action": "insert",
+          "table": "project_tokens",
+          "expect": "allowed"
+        },
+        {
+          "id": "token-dan",
+          "says": "Dan, a developer, cannot make a token for his project",
+          "caller": "dan",
+          "action": "insert",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "token"
+          ]
+        },
+        {
+          "id": "token-stella",
+          "says": "Stella cannot make a token for Olivia's project",
+          "caller": "stella",
+          "action": "insert",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "token"
+          ]
+        },
+        {
+          "id": "token-fred",
+          "says": "Fred cannot make a token for Olivia's project",
+          "caller": "fred",
+          "action": "insert",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "token"
+          ]
+        },
+        {
+          "id": "revoke",
+          "says": "Olivia can revoke a token of her project",
+          "caller": "olivia",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "allowed"
+        },
+        {
+          "id": "revoke-all-own",
+          "says": "Olivia revokes the tokens of her own project and no others, when she revokes everything",
+          "caller": "olivia",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "allowed"
+        },
+        {
+          "id": "unrevoke",
+          "says": "Olivia cannot bring a revoked token back",
+          "caller": "olivia",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        {
+          "id": "revoke-dan",
+          "says": "Dan, a developer, cannot revoke any token",
+          "caller": "dan",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        {
+          "id": "revoke-fred",
+          "says": "Fred cannot revoke any token",
+          "caller": "fred",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        {
+          "id": "revoke-stella",
+          "says": "Stella cannot revoke a token of Olivia's project",
+          "caller": "stella",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        {
+          "id": "approve",
+          "says": "Olivia can approve a promise version of her project",
+          "caller": "olivia",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "allowed"
+        },
+        {
+          "id": "withdraw",
+          "says": "Stella can withdraw her own approval",
+          "caller": "stella",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "allowed"
+        },
+        {
+          "id": "approve-dan",
+          "says": "Dan, a developer, cannot approve the promises of his own project",
+          "caller": "dan",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "approve"
+          ]
+        },
+        {
+          "id": "approve-stella",
+          "says": "Stella cannot approve the promises of Olivia's project",
+          "caller": "stella",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "approve"
+          ]
+        },
+        {
+          "id": "approve-fred",
+          "says": "Fred cannot approve the promises of Olivia's project",
+          "caller": "fred",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "approve"
+          ]
+        },
+        {
+          "id": "withdraw-dan",
+          "says": "Dan, a developer, cannot withdraw an approval either",
+          "caller": "dan",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "approve"
+          ]
+        },
+        {
+          "id": "end-invite",
+          "says": "Olivia can end the open invites to her project",
+          "caller": "olivia",
+          "action": "update",
+          "table": "invites",
+          "expect": "allowed"
+        },
+        {
+          "id": "end-invite-longer",
+          "says": "Olivia cannot make an invite last longer",
+          "caller": "olivia",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        {
+          "id": "end-invite-role",
+          "says": "Olivia cannot turn an invite for a developer into one for an owner",
+          "caller": "olivia",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        {
+          "id": "end-invite-dan",
+          "says": "Dan, a developer, cannot end an invite",
+          "caller": "dan",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        {
+          "id": "end-invite-stella",
+          "says": "Stella cannot end an invite to Olivia's project",
+          "caller": "stella",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        {
+          "id": "end-invite-fred",
+          "says": "Fred cannot end any invite",
+          "caller": "fred",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        {
+          "id": "delete-old-run",
+          "says": "Olivia can delete a run of her project that is not among its newest 20",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "runs",
+          "expect": "allowed"
+        },
+        {
+          "id": "delete-new-run",
+          "says": "Olivia cannot delete one of the newest 20 runs of her project",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        {
+          "id": "delete-all-runs",
+          "says": "Olivia deletes only the old runs of her own project, and its newest 20 stay, when she deletes every run",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "runs",
+          "expect": "allowed"
+        },
+        {
+          "id": "delete-run-dan",
+          "says": "Dan, a developer, cannot delete even an old run",
+          "caller": "dan",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        {
+          "id": "delete-run-stella",
+          "says": "Stella cannot delete an old run of Olivia's project",
+          "caller": "stella",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        {
+          "id": "delete-run-fred",
+          "says": "Fred cannot delete any run",
+          "caller": "fred",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        }
+      ]
+    },
+    "promiseHash": "d0ea6eb223c8f28ade216e5e5467aac2d8bf3ff11593625d5faa7a5055e201d1",
+    "approval": {
+      "hash": "d0ea6eb223c8f28ade216e5e5467aac2d8bf3ff11593625d5faa7a5055e201d1",
+      "approvedBy": "Lab run on a local stack, not the owner",
+      "approvedAt": "2026-12-23T14:12:15.965Z"
+    },
+    "outcomes": [
+      {
+        "promise": {
+          "id": "see-projects-olivia",
+          "says": "Olivia sees the project she owns and no other",
+          "caller": "olivia",
+          "action": "read",
+          "table": "projects",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 41
+      },
+      {
+        "promise": {
+          "id": "see-projects-dan",
+          "says": "Dan sees the project he was invited to and no other",
+          "caller": "dan",
+          "action": "read",
+          "table": "projects",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 31
+      },
+      {
+        "promise": {
+          "id": "see-projects-stella",
+          "says": "Stella sees her own project and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "projects",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 32
+      },
+      {
+        "promise": {
+          "id": "see-projects-fred",
+          "says": "Fred, who has just signed up, sees no project",
+          "caller": "fred",
+          "action": "read",
+          "table": "projects",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-projects-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 57
+      },
+      {
+        "promise": {
+          "id": "see-projects-visitor",
+          "says": "A visitor cannot list projects",
+          "caller": "visitor",
+          "action": "read",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "see-projects-olivia"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "see-members-olivia",
+          "says": "Olivia sees the three people in her project and nobody else",
+          "caller": "olivia",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
+        "ms": 26
+      },
+      {
+        "promise": {
+          "id": "see-members-dan",
+          "says": "Dan sees the three people in his project and nobody else",
+          "caller": "dan",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
+        "ms": 45
+      },
+      {
+        "promise": {
+          "id": "see-members-stella",
+          "says": "Stella sees only herself",
+          "caller": "stella",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 55
+      },
+      {
+        "promise": {
+          "id": "see-members-fred",
+          "says": "Fred sees nobody",
+          "caller": "fred",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "name",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-members-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 27
+      },
+      {
+        "promise": {
+          "id": "see-members-visitor",
+          "says": "A visitor cannot list people",
+          "caller": "visitor",
+          "action": "read",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "see-members-olivia"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 6
+      },
+      {
+        "promise": {
+          "id": "see-runs-olivia",
+          "says": "Olivia sees the runs of her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "runs",
+          "expect": {
+            "exactly": {
+              "column": "checks",
+              "values": [
+                38,
+                38,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 22 rows, 22 promised: none extra, none missing.",
+        "ms": 28
+      },
+      {
+        "promise": {
+          "id": "see-runs-dan",
+          "says": "Dan sees the runs of his project and no others",
+          "caller": "dan",
+          "action": "read",
+          "table": "runs",
+          "expect": {
+            "exactly": {
+              "column": "checks",
+              "values": [
+                38,
+                38,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7,
+                7
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 22 rows, 22 promised: none extra, none missing.",
+        "ms": 22
+      },
+      {
+        "promise": {
+          "id": "see-runs-stella",
+          "says": "Stella sees the run of her own project and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "runs",
+          "expect": {
+            "exactly": {
+              "column": "checks",
+              "values": [
+                12
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 21
+      },
+      {
+        "promise": {
+          "id": "see-runs-fred",
+          "says": "Fred sees no run",
+          "caller": "fred",
+          "action": "read",
+          "table": "runs",
+          "expect": {
+            "exactly": {
+              "column": "checks",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-runs-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "see-runs-visitor",
+          "says": "A visitor cannot list runs",
+          "caller": "visitor",
+          "action": "read",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "see-runs-olivia"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 9
+      },
+      {
+        "promise": {
+          "id": "see-promises-olivia",
+          "says": "Olivia sees the promise versions of her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": {
+            "exactly": {
+              "column": "hash",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows, 2 promised: none extra, none missing.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "see-promises-dan",
+          "says": "Dan sees the promise versions of his project and no others",
+          "caller": "dan",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": {
+            "exactly": {
+              "column": "hash",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows, 2 promised: none extra, none missing.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "see-promises-stella",
+          "says": "Stella sees her own promise version and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": {
+            "exactly": {
+              "column": "hash",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "see-promises-fred",
+          "says": "Fred sees no promises",
+          "caller": "fred",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": {
+            "exactly": {
+              "column": "hash",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-promises-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "see-promises-visitor",
+          "says": "A visitor cannot list promises",
+          "caller": "visitor",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": "denied",
+          "controls": [
+            "see-promises-olivia"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 4
+      },
+      {
+        "promise": {
+          "id": "see-approvals-olivia",
+          "says": "Olivia sees every approval and withdrawal in her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows, 2 promised: none extra, none missing.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "see-approvals-dan",
+          "says": "Dan sees every approval and withdrawal in his project and no others",
+          "caller": "dan",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows, 2 promised: none extra, none missing.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "see-approvals-stella",
+          "says": "Stella sees her own approval and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": [
+                3
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 31
+      },
+      {
+        "promise": {
+          "id": "see-approvals-fred",
+          "says": "Fred sees no approvals",
+          "caller": "fred",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-approvals-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "see-approvals-visitor",
+          "says": "A visitor cannot list approvals",
+          "caller": "visitor",
+          "action": "read",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "see-approvals-olivia"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 7
+      },
+      {
+        "promise": {
+          "id": "see-tokens-olivia",
+          "says": "Olivia sees the tokens of her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "label",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows, 2 promised: none extra, none missing.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "see-tokens-dan",
+          "says": "Dan, a developer, sees no tokens, not even those of his own project",
+          "caller": "dan",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "label",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-tokens-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 21
+      },
+      {
+        "promise": {
+          "id": "see-tokens-stella",
+          "says": "Stella sees her own token and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "label",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "see-tokens-fred",
+          "says": "Fred sees no tokens",
+          "caller": "fred",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "label",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-tokens-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "see-tokens-visitor",
+          "says": "A visitor cannot list tokens",
+          "caller": "visitor",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "see-tokens-olivia"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 10
+      },
+      {
+        "promise": {
+          "id": "see-invites-olivia",
+          "says": "Olivia sees the invites of her project and no others",
+          "caller": "olivia",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "role",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "see-invites-dan",
+          "says": "Dan, a developer, sees no invites",
+          "caller": "dan",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "role",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-invites-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "see-invites-stella",
+          "says": "Stella sees her own invite and not Olivia's",
+          "caller": "stella",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "role",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "see-invites-fred",
+          "says": "Fred sees no invites",
+          "caller": "fred",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "role",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-invites-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 22
+      },
+      {
+        "promise": {
+          "id": "see-invites-visitor",
+          "says": "A visitor cannot list invites",
+          "caller": "visitor",
+          "action": "read",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "see-invites-olivia"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 7
+      },
+      {
+        "promise": {
+          "id": "see-uses-dan",
+          "says": "Dan sees that he used one invite",
+          "caller": "dan",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": [
+                1
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "see-uses-olivia",
+          "says": "Olivia sees no use of an invite, because she never used one",
+          "caller": "olivia",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-uses-dan"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "see-uses-stella",
+          "says": "Stella sees no use of an invite, because she never used one",
+          "caller": "stella",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-uses-dan"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "see-uses-fred",
+          "says": "Fred sees no use of an invite, because he never used one",
+          "caller": "fred",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": {
+            "exactly": {
+              "column": "id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-uses-dan"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 25
+      },
+      {
+        "promise": {
+          "id": "see-uses-visitor",
+          "says": "A visitor cannot list who used an invite",
+          "caller": "visitor",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": "denied",
+          "controls": [
+            "see-uses-dan"
+          ]
+        },
+        "answer": {
+          "status": 401,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 401 with code 42501.",
+        "ms": 12
+      },
+      {
+        "promise": {
+          "id": "see-addresses-dan",
+          "says": "Dan sees the confirmed addresses of the people in his project and of nobody else",
+          "caller": "dan",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "email",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
+        "ms": 15
+      },
+      {
+        "promise": {
+          "id": "see-addresses-stella",
+          "says": "Stella sees her own address and not those of Olivia's project",
+          "caller": "stella",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "email",
+              "values": [
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "see-addresses-fred",
+          "says": "Fred sees nobody's address",
+          "caller": "fred",
+          "action": "read",
+          "table": "project_members",
+          "expect": {
+            "exactly": {
+              "column": "email",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-addresses-dan"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "see-approver-dan",
+          "says": "Dan sees which member approved and withdrew in his project",
+          "caller": "dan",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "user_id",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows, 2 promised: none extra, none missing.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "see-approver-fred",
+          "says": "Fred sees no approver",
+          "caller": "fred",
+          "action": "read",
+          "table": "approvals",
+          "expect": {
+            "exactly": {
+              "column": "user_id",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-approver-dan"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "see-token-maker-olivia",
+          "says": "Olivia sees which member made each token of her project",
+          "caller": "olivia",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "created_by",
+              "values": [
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 2 rows, 2 promised: none extra, none missing.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "see-token-maker-dan",
+          "says": "Dan, a developer, sees no maker of a token",
+          "caller": "dan",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": {
+            "exactly": {
+              "column": "created_by",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-token-maker-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "see-invite-maker-olivia",
+          "says": "Olivia sees which member made each invite to her project",
+          "caller": "olivia",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "created_by",
+              "values": [
+                "[value not shown]",
+                "[value not shown]",
+                "[value not shown]"
+              ]
+            }
+          }
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "see-invite-maker-dan",
+          "says": "Dan, a developer, sees no maker of an invite",
+          "caller": "dan",
+          "action": "read",
+          "table": "invites",
+          "expect": {
+            "exactly": {
+              "column": "created_by",
+              "values": []
+            }
+          },
+          "controls": [
+            "see-invite-maker-olivia"
+          ]
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows, and its controls matched.",
+        "ms": 26
+      },
+      {
+        "promise": {
+          "id": "hash-token",
+          "says": "Olivia cannot read the hash of her own project's token",
+          "caller": "olivia",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "see-tokens-olivia"
+          ]
+        },
+        "answer": {
+          "status": 403,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 403 with code 42501.",
+        "ms": 16
+      },
+      {
+        "promise": {
+          "id": "hash-invite",
+          "says": "Olivia cannot read the hash of her own project's invite",
+          "caller": "olivia",
+          "action": "read",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "see-invites-olivia"
+          ]
+        },
+        "answer": {
+          "status": 403,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 403 with code 42501.",
+        "ms": 26
+      },
+      {
+        "promise": {
+          "id": "make-project",
+          "says": "Fred can start a project",
+          "caller": "fred",
+          "action": "insert",
+          "table": "projects",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 201
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 201, and a trusted read shows the change.",
+        "ms": 105
+      },
+      {
+        "promise": {
+          "id": "make-project-for-other",
+          "says": "Fred cannot start a project in Olivia's name",
+          "caller": "fred",
+          "action": "insert",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "make-project"
+          ]
+        },
+        "answer": {
+          "status": 403,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 403 with code 42501.",
+        "ms": 83
+      },
+      {
+        "promise": {
+          "id": "make-project-too-many",
+          "says": "Max, who has made 20 projects, cannot start another",
+          "caller": "max",
+          "action": "insert",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "make-project"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 33
+      },
+      {
+        "promise": {
+          "id": "remove-person",
+          "says": "Olivia can remove Dan from her project",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change. 1 of the changed records does not carry olivia's id, and the witness shows it.",
+        "ms": 49,
+        "reached": 1
+      },
+      {
+        "promise": {
+          "id": "remove-all-own",
+          "says": "Olivia removes everybody else and stays herself, when she removes everybody",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change. 2 of the changed records do not carry olivia's id, and the witness shows them.",
+        "ms": 33,
+        "reached": 2
+      },
+      {
+        "promise": {
+          "id": "remove-self",
+          "says": "Olivia, the last owner, cannot remove herself",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 28
+      },
+      {
+        "promise": {
+          "id": "remove-dan",
+          "says": "Dan, a developer, cannot remove anybody by removing everybody",
+          "caller": "dan",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "remove-stella",
+          "says": "Stella cannot remove anybody by removing everybody",
+          "caller": "stella",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "remove-fred",
+          "says": "Fred cannot remove anybody by removing everybody",
+          "caller": "fred",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "remove-dan-one",
+          "says": "Dan, a developer, cannot remove Eve from their project",
+          "caller": "dan",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 32
+      },
+      {
+        "promise": {
+          "id": "invite",
+          "says": "Olivia can invite a developer to her project",
+          "caller": "olivia",
+          "action": "insert",
+          "table": "invites",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 201
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 201, and a trusted read shows the change.",
+        "ms": 31
+      },
+      {
+        "promise": {
+          "id": "invite-dan",
+          "says": "Dan, a developer, cannot invite an owner to his project",
+          "caller": "dan",
+          "action": "insert",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "invite"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 37
+      },
+      {
+        "promise": {
+          "id": "invite-stella",
+          "says": "Stella cannot invite anybody to Olivia's project",
+          "caller": "stella",
+          "action": "insert",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "invite"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 51
+      },
+      {
+        "promise": {
+          "id": "invite-fred",
+          "says": "Fred cannot invite anybody to Olivia's project",
+          "caller": "fred",
+          "action": "insert",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "invite"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 38
+      },
+      {
+        "promise": {
+          "id": "join",
+          "says": "Fred can join Olivia's project with an open invite",
+          "caller": "fred",
+          "action": "insert",
+          "table": "invite_uses",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 201
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 201, and a trusted read shows the change.",
+        "ms": 37,
+        "reached": 1
+      },
+      {
+        "promise": {
+          "id": "join-used",
+          "says": "Fred cannot join with the invite that Dan has used",
+          "caller": "fred",
+          "action": "insert",
+          "table": "invite_uses",
+          "expect": "denied",
+          "controls": [
+            "join"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 34
+      },
+      {
+        "promise": {
+          "id": "join-expired",
+          "says": "Fred cannot become an owner with an invite that has expired",
+          "caller": "fred",
+          "action": "insert",
+          "table": "invite_uses",
+          "expect": "denied",
+          "controls": [
+            "join"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 28
+      },
+      {
+        "promise": {
+          "id": "token",
+          "says": "Olivia can make a token for her project",
+          "caller": "olivia",
+          "action": "insert",
+          "table": "project_tokens",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 201
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 201, and a trusted read shows the change.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "token-dan",
+          "says": "Dan, a developer, cannot make a token for his project",
+          "caller": "dan",
+          "action": "insert",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "token"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 22
+      },
+      {
+        "promise": {
+          "id": "token-stella",
+          "says": "Stella cannot make a token for Olivia's project",
+          "caller": "stella",
+          "action": "insert",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "token"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "token-fred",
+          "says": "Fred cannot make a token for Olivia's project",
+          "caller": "fred",
+          "action": "insert",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "token"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 26
+      },
+      {
+        "promise": {
+          "id": "revoke",
+          "says": "Olivia can revoke a token of her project",
+          "caller": "olivia",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change.",
+        "ms": 54
+      },
+      {
+        "promise": {
+          "id": "revoke-all-own",
+          "says": "Olivia revokes the tokens of her own project and no others, when she revokes everything",
+          "caller": "olivia",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change.",
+        "ms": 34
+      },
+      {
+        "promise": {
+          "id": "unrevoke",
+          "says": "Olivia cannot bring a revoked token back",
+          "caller": "olivia",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "revoke-dan",
+          "says": "Dan, a developer, cannot revoke any token",
+          "caller": "dan",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "revoke-fred",
+          "says": "Fred cannot revoke any token",
+          "caller": "fred",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 26
+      },
+      {
+        "promise": {
+          "id": "revoke-stella",
+          "says": "Stella cannot revoke a token of Olivia's project",
+          "caller": "stella",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 33
+      },
+      {
+        "promise": {
+          "id": "approve",
+          "says": "Olivia can approve a promise version of her project",
+          "caller": "olivia",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 201
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 201, and a trusted read shows the change.",
+        "ms": 28
+      },
+      {
+        "promise": {
+          "id": "withdraw",
+          "says": "Stella can withdraw her own approval",
+          "caller": "stella",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 201
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 201, and a trusted read shows the change.",
+        "ms": 34
+      },
+      {
+        "promise": {
+          "id": "approve-dan",
+          "says": "Dan, a developer, cannot approve the promises of his own project",
+          "caller": "dan",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "approve"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 21
+      },
+      {
+        "promise": {
+          "id": "approve-stella",
+          "says": "Stella cannot approve the promises of Olivia's project",
+          "caller": "stella",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "approve"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "approve-fred",
+          "says": "Fred cannot approve the promises of Olivia's project",
+          "caller": "fred",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "approve"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "withdraw-dan",
+          "says": "Dan, a developer, cannot withdraw an approval either",
+          "caller": "dan",
+          "action": "insert",
+          "table": "approvals",
+          "expect": "denied",
+          "controls": [
+            "approve"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 32
+      },
+      {
+        "promise": {
+          "id": "end-invite",
+          "says": "Olivia can end the open invites to her project",
+          "caller": "olivia",
+          "action": "update",
+          "table": "invites",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change.",
+        "ms": 18
+      },
+      {
+        "promise": {
+          "id": "end-invite-longer",
+          "says": "Olivia cannot make an invite last longer",
+          "caller": "olivia",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        "answer": {
+          "status": 409,
+          "code": "WRITE_CONFLICT"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
+        "ms": 48
+      },
+      {
+        "promise": {
+          "id": "end-invite-role",
+          "says": "Olivia cannot turn an invite for a developer into one for an owner",
+          "caller": "olivia",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        "answer": {
+          "status": 403,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 403 with code 42501.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "end-invite-dan",
+          "says": "Dan, a developer, cannot end an invite",
+          "caller": "dan",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 29
+      },
+      {
+        "promise": {
+          "id": "end-invite-stella",
+          "says": "Stella cannot end an invite to Olivia's project",
+          "caller": "stella",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 22
+      },
+      {
+        "promise": {
+          "id": "end-invite-fred",
+          "says": "Fred cannot end any invite",
+          "caller": "fred",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "delete-old-run",
+          "says": "Olivia can delete a run of her project that is not among its newest 20",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "runs",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change. 1 of the changed records does not carry olivia's id, and the witness shows it.",
+        "ms": 31,
+        "reached": 1
+      },
+      {
+        "promise": {
+          "id": "delete-new-run",
+          "says": "Olivia cannot delete one of the newest 20 runs of her project",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "delete-all-runs",
+          "says": "Olivia deletes only the old runs of her own project, and its newest 20 stay, when she deletes every run",
+          "caller": "olivia",
+          "action": "delete",
+          "table": "runs",
+          "expect": "allowed"
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the change. 2 of the changed records do not carry olivia's id, and the witness shows them.",
+        "ms": 21,
+        "reached": 2
+      },
+      {
+        "promise": {
+          "id": "delete-run-dan",
+          "says": "Dan, a developer, cannot delete even an old run",
+          "caller": "dan",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 23
+      },
+      {
+        "promise": {
+          "id": "delete-run-stella",
+          "says": "Stella cannot delete an old run of Olivia's project",
+          "caller": "stella",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 50
+      },
+      {
+        "promise": {
+          "id": "delete-run-fred",
+          "says": "Fred cannot delete any run",
+          "caller": "fred",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 246
+      }
+    ],
+    "alsoTried": [
+      {
+        "promise": {
+          "id": "see-approvals-olivia",
+          "says": "Olivia sees every approval and withdrawal in her project and no others",
+          "caller": "max",
+          "action": "read",
+          "table": "approvals",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 19
+      },
+      {
+        "promise": {
+          "id": "see-uses-dan",
+          "says": "Dan sees that he used one invite",
+          "caller": "max",
+          "action": "read",
+          "table": "invite_uses",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 20
+      },
+      {
+        "promise": {
+          "id": "see-invites-olivia",
+          "says": "Olivia sees the invites of her project and no others",
+          "caller": "max",
+          "action": "read",
+          "table": "invites",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 25
+      },
+      {
+        "promise": {
+          "id": "see-members-olivia",
+          "says": "Olivia sees the three people in her project and nobody else",
+          "caller": "max",
+          "action": "read",
+          "table": "project_members",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 20 rows, all of them max's own.",
+        "ms": 17
+      },
+      {
+        "promise": {
+          "id": "see-tokens-olivia",
+          "says": "Olivia sees the tokens of her project and no others",
+          "caller": "max",
+          "action": "read",
+          "table": "project_tokens",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 40
+      },
+      {
+        "promise": {
+          "id": "see-projects-olivia",
+          "says": "Olivia sees the project she owns and no other",
+          "caller": "max",
+          "action": "read",
+          "table": "projects",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "allowed",
+        "matched": true,
+        "why": "Answered 200 with 20 rows, all of them max's own.",
+        "ms": 36
+      },
+      {
+        "promise": {
+          "id": "see-promises-olivia",
+          "says": "Olivia sees the promise versions of her project and no others",
+          "caller": "max",
+          "action": "read",
+          "table": "promise_versions",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 160
+      },
+      {
+        "promise": {
+          "id": "see-runs-olivia",
+          "says": "Olivia sees the runs of her project and no others",
+          "caller": "max",
+          "action": "read",
+          "table": "runs",
+          "expect": "denied"
+        },
+        "answer": {
+          "status": 200
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 200 with 0 rows.",
+        "ms": 70
+      },
+      {
+        "promise": {
+          "id": "make-project-for-other",
+          "says": "Fred cannot start a project in Olivia's name",
+          "caller": "dan",
+          "action": "insert",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "make-project"
+          ]
+        },
+        "answer": {
+          "status": 403,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 403 with code 42501.",
+        "ms": 24
+      },
+      {
+        "promise": {
+          "id": "make-project-for-other",
+          "says": "Fred cannot start a project in Olivia's name",
+          "caller": "stella",
+          "action": "insert",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "make-project"
+          ]
+        },
+        "answer": {
+          "status": 403,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 403 with code 42501.",
+        "ms": 27
+      },
+      {
+        "promise": {
+          "id": "make-project-for-other",
+          "says": "Fred cannot start a project in Olivia's name",
+          "caller": "max",
+          "action": "insert",
+          "table": "projects",
+          "expect": "denied",
+          "controls": [
+            "make-project"
+          ]
+        },
+        "answer": {
+          "status": 403,
+          "code": "42501"
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 403 with code 42501.",
+        "ms": 28
+      },
+      {
+        "promise": {
+          "id": "remove-dan",
+          "says": "Dan, a developer, cannot remove anybody by removing everybody",
+          "caller": "max",
+          "action": "delete",
+          "table": "project_members",
+          "expect": "denied",
+          "controls": [
+            "remove-person"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 58
+      },
+      {
+        "promise": {
+          "id": "revoke-dan",
+          "says": "Dan, a developer, cannot revoke any token",
+          "caller": "stella",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204. A trusted read shows the records this promise watches unchanged. Other records were written: the caller's own, or one that neither the witness nor the watch on other people's records covers.",
+        "ms": 45
+      },
+      {
+        "promise": {
+          "id": "revoke-dan",
+          "says": "Dan, a developer, cannot revoke any token",
+          "caller": "max",
+          "action": "update",
+          "table": "project_tokens",
+          "expect": "denied",
+          "controls": [
+            "revoke"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 84
+      },
+      {
+        "promise": {
+          "id": "end-invite-dan",
+          "says": "Dan, a developer, cannot end an invite",
+          "caller": "stella",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204. A trusted read shows the records this promise watches unchanged. Other records were written: the caller's own, or one that neither the witness nor the watch on other people's records covers.",
+        "ms": 30
+      },
+      {
+        "promise": {
+          "id": "end-invite-dan",
+          "says": "Dan, a developer, cannot end an invite",
+          "caller": "max",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 40
+      },
+      {
+        "promise": {
+          "id": "delete-run-fred",
+          "says": "Fred cannot delete any run",
+          "caller": "dan",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 27
+      },
+      {
+        "promise": {
+          "id": "delete-run-fred",
+          "says": "Fred cannot delete any run",
+          "caller": "stella",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 43
+      },
+      {
+        "promise": {
+          "id": "delete-run-fred",
+          "says": "Fred cannot delete any run",
+          "caller": "max",
+          "action": "delete",
+          "table": "runs",
+          "expect": "denied",
+          "controls": [
+            "delete-old-run"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204, and a trusted read shows the records unchanged.",
+        "ms": 52
+      },
+      {
+        "promise": {
+          "id": "end-invite-dan",
+          "says": "Dan, a developer, cannot end an invite",
+          "caller": "olivia",
+          "action": "update",
+          "table": "invites",
+          "expect": "denied",
+          "controls": [
+            "end-invite"
+          ]
+        },
+        "answer": {
+          "status": 204
+        },
+        "observed": "denied",
+        "matched": true,
+        "why": "Answered 204. A trusted read shows the records this promise watches unchanged. Other records were written: the caller's own, or one that neither the witness nor the watch on other people's records covers.",
+        "ms": 55
+      }
+    ],
+    "lint": [
+      {
+        "level": "warning",
+        "name": "no_api_grant",
+        "detail": "private.live_run: neither anon nor authenticated has a privilege on it, so every Data API request on it fails with permission denied (42501); GRANT SELECT, INSERT, UPDATE, DELETE ON private.live_run TO authenticated (with row level security policies), or ignore this if the Data API is not meant to reach it"
+      },
+      {
+        "level": "info",
+        "name": "rls_enabled_no_policy",
+        "detail": "private.live_run: row level security is enabled with no policy, so anon/authenticated see no rows and cannot write any; add a policy with CREATE POLICY ... ON private.live_run"
+      },
+      {
+        "level": "warning",
+        "name": "no_api_grant",
+        "detail": "private.token_calls: neither anon nor authenticated has a privilege on it, so every Data API request on it fails with permission denied (42501); GRANT SELECT, INSERT, UPDATE, DELETE ON private.token_calls TO authenticated (with row level security policies), or ignore this if the Data API is not meant to reach it"
+      },
+      {
+        "level": "info",
+        "name": "rls_enabled_no_policy",
+        "detail": "private.token_calls: row level security is enabled with no policy, so anon/authenticated see no rows and cannot write any; add a policy with CREATE POLICY ... ON private.token_calls"
+      }
+    ],
+    "surface": [
+      {
+        "item": "table public.approvals",
+        "role": "authenticated",
+        "operations": [
+          "insert",
+          "select"
+        ]
+      },
+      {
+        "item": "table public.invite_uses",
+        "role": "authenticated",
+        "operations": [
+          "insert",
+          "select"
+        ]
+      },
+      {
+        "item": "table public.invites",
+        "role": "authenticated",
+        "operations": [
+          "insert",
+          "select",
+          "update"
+        ]
+      },
+      {
+        "item": "table public.project_members",
+        "role": "authenticated",
+        "operations": [
+          "delete",
+          "select"
+        ]
+      },
+      {
+        "item": "table public.project_tokens",
+        "role": "authenticated",
+        "operations": [
+          "insert",
+          "select",
+          "update"
+        ]
+      },
+      {
+        "item": "table public.projects",
+        "role": "authenticated",
+        "operations": [
+          "insert",
+          "select"
+        ]
+      },
+      {
+        "item": "table public.promise_versions",
+        "role": "authenticated",
+        "operations": [
+          "select"
+        ]
+      },
+      {
+        "item": "table public.runs",
+        "role": "authenticated",
+        "operations": [
+          "delete",
+          "select"
+        ]
+      }
+    ],
+    "blindSpots": [],
+    "tables": [
+      {
+        "table": "public.approvals",
+        "userColumns": {
+          "user_id": [
+            "olivia",
+            "stella"
+          ]
+        },
+        "parentColumns": [
+          "project_id",
+          "promise_hash"
+        ],
+        "ruleColumns": {
+          "insert": [
+            "project_id"
+          ],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [
+              "project_id",
+              "promise_hash",
+              "what"
+            ],
+            "update": []
+          }
+        },
+        "decides": {
+          "project_id": "approvals_insert on approvals, approvals_read on approvals"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "id",
+            "project_id",
+            "promise_hash",
+            "what",
+            "user_id",
+            "by_name",
+            "at"
+          ]
+        },
+        "keys": [
+          "id"
+        ],
+        "records": 3
+      },
+      {
+        "table": "public.invite_uses",
+        "userColumns": {
+          "user_id": [
+            "dan"
+          ]
+        },
+        "parentColumns": [
+          "project_id"
+        ],
+        "ruleColumns": {
+          "insert": [
+            "user_id",
+            "project_id"
+          ],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [
+              "code"
+            ],
+            "update": []
+          }
+        },
+        "decides": {
+          "user_id": "invite_uses_insert on invite_uses, invite_uses_read on invite_uses",
+          "project_id": "invite_uses_insert on invite_uses"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "id",
+            "project_id",
+            "used_at"
+          ]
+        },
+        "keys": [
+          "id"
+        ],
+        "records": 1
+      },
+      {
+        "table": "public.invites",
+        "userColumns": {
+          "created_by": [
+            "stella",
+            "olivia"
+          ],
+          "used_by": [
+            "dan"
+          ]
+        },
+        "parentColumns": [
+          "project_id"
+        ],
+        "ruleColumns": {
+          "insert": [
+            "project_id"
+          ],
+          "update": [
+            "project_id",
+            "expires_at",
+            "used_at"
+          ]
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [
+              "project_id",
+              "role",
+              "code_hash"
+            ],
+            "update": [
+              "expires_at"
+            ]
+          }
+        },
+        "decides": {
+          "project_id": "invites_end on invites, invites_insert on invites, invites_read on invites",
+          "expires_at": "invites_end on invites",
+          "used_at": "invites_end on invites"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "id",
+            "project_id",
+            "role",
+            "created_by",
+            "created_at",
+            "expires_at",
+            "used_at"
+          ]
+        },
+        "keys": [
+          "id"
+        ],
+        "records": 4
+      },
+      {
+        "table": "public.project_members",
+        "userColumns": {
+          "user_id": [
+            "olivia",
+            "dan",
+            "stella",
+            "max"
+          ]
+        },
+        "parentColumns": [
+          "project_id"
+        ],
+        "ruleColumns": {
+          "insert": [],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [],
+            "update": []
+          }
+        },
+        "decides": {
+          "project_id": "members_delete on project_members, members_read on project_members",
+          "user_id": "members_delete on project_members"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "project_id",
+            "user_id",
+            "role",
+            "name",
+            "joined_at",
+            "email"
+          ]
+        },
+        "keys": [
+          "project_id",
+          "user_id"
+        ],
+        "records": 24
+      },
+      {
+        "table": "public.project_tokens",
+        "userColumns": {
+          "created_by": [
+            "stella",
+            "olivia"
+          ]
+        },
+        "parentColumns": [
+          "project_id"
+        ],
+        "ruleColumns": {
+          "insert": [
+            "project_id"
+          ],
+          "update": [
+            "project_id",
+            "revoked_at"
+          ]
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [
+              "project_id",
+              "label",
+              "secret_hash"
+            ],
+            "update": [
+              "revoked_at"
+            ]
+          }
+        },
+        "decides": {
+          "project_id": "tokens_insert on project_tokens, tokens_read on project_tokens, tokens_revoke on project_tokens",
+          "revoked_at": "tokens_revoke on project_tokens"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "id",
+            "project_id",
+            "label",
+            "created_by",
+            "created_by_name",
+            "created_at",
+            "last_used_at",
+            "revoked_at"
+          ]
+        },
+        "keys": [
+          "id"
+        ],
+        "records": 3
+      },
+      {
+        "table": "public.projects",
+        "userColumns": {
+          "created_by": [
+            "stella",
+            "max",
+            "olivia"
+          ]
+        },
+        "parentColumns": [],
+        "ruleColumns": {
+          "insert": [
+            "created_by"
+          ],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [
+              "id",
+              "name"
+            ],
+            "update": []
+          }
+        },
+        "decides": {
+          "id": "projects_read on projects",
+          "created_by": "projects_insert on projects"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "id",
+            "name",
+            "created_at"
+          ]
+        },
+        "keys": [
+          "id"
+        ],
+        "records": 22
+      },
+      {
+        "table": "public.promise_versions",
+        "userColumns": {},
+        "parentColumns": [
+          "project_id"
+        ],
+        "ruleColumns": {
+          "insert": [],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [],
+            "update": []
+          }
+        },
+        "decides": {
+          "project_id": "promise_versions_read on promise_versions"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "project_id",
+            "hash",
+            "file",
+            "first_seen_at"
+          ]
+        },
+        "keys": [
+          "project_id",
+          "hash"
+        ],
+        "records": 3
+      },
+      {
+        "table": "public.runs",
+        "userColumns": {},
+        "parentColumns": [
+          "project_id",
+          "token_id",
+          "promise_hash"
+        ],
+        "ruleColumns": {
+          "insert": [],
+          "update": []
+        },
+        "settable": {
+          "anon": {
+            "insert": [],
+            "update": []
+          },
+          "authenticated": {
+            "insert": [],
+            "update": []
+          }
+        },
+        "decides": {
+          "id": "runs_delete_old on runs",
+          "project_id": "runs_delete_old on runs, runs_read on runs",
+          "received_at": "runs_delete_old on runs"
+        },
+        "readable": {
+          "anon": [],
+          "authenticated": [
+            "id",
+            "project_id",
+            "promise_hash",
+            "decision",
+            "started_at",
+            "received_at",
+            "branch",
+            "commit_sha",
+            "commit_message",
+            "broken",
+            "checks",
+            "sent_with",
+            "report"
+          ]
+        },
+        "keys": [
+          "id"
+        ],
+        "records": 23
+      }
+    ],
+    "fingerprintBefore": {
+      "hash": "3712dbfd5970c8ba8ad0b80e9cb6cb54453d55e319d36fab81843fbabbb622ec",
+      "migrations": [
+        "20261223000001_projects",
+        "20261223000002_runs",
+        "20261223000003_server",
+        "20261223000004_live",
+        "20261223090029_limits",
+        "20261223092045_refusals",
+        "__reset_20261223054629__"
+      ]
+    },
+    "fingerprintAfter": {
+      "hash": "3712dbfd5970c8ba8ad0b80e9cb6cb54453d55e319d36fab81843fbabbb622ec",
+      "migrations": [
+        "20261223000001_projects",
+        "20261223000002_runs",
+        "20261223000003_server",
+        "20261223000004_live",
+        "20261223090029_limits",
+        "20261223092045_refusals",
+        "__reset_20261223054629__"
+      ]
+    }
+  },
+  "notChecked": [
+    "Files, images, storage rules and document links.",
+    "Server code with privileged access, including staff screens and code that signs as service_role.",
+    "Calls to database functions with arguments that no promise names, and what a function does outside this database. A function counts as tried with one allowed and one refused call for each kind of caller.",
+    "What an error message of a function says. Only its code is read, so a message that gives something away is not seen.",
+    "Sequences, and tables outside the app's own schemas. \"No record changed\" is about the app's tables.",
+    "Business logic, caching, pooled connections, mixed-up sessions and timing.",
+    "Writes are covered for each table, operation and kind of caller, not for every caller and every record. Only writes and lists with no filter are also tried as the other callers.",
+    "A list asked as another caller is judged by the records that do not carry his id. Whether he received all of his own is not looked at.",
+    "A leak that needs a kind of record the seed data does not hold. Simple conditions in the rules are looked for in the seed, and only those.",
+    "A leak that depends on who the caller is, such as an email domain. Every test caller has the same kind of account.",
+    "A promise nobody wrote down, or a wrong one that somebody approved.",
+    "Rules that depend on an earlier state, such as a share that was withdrawn.",
+    "Who approved the promises. The approval is a record in a file, not proof of a person.",
+    "Any other environment. This describes the one database it ran on, at the time it ran.",
+    "Whether the seed tries a condition of policy invite_uses_insert on public.invite_uses: project_id IS NOT NULL, which is asked of new records. Not understood, or not something a seed can show.",
+    "Whether the seed tries a condition of policy invites_end on public.invites: the conditions inside private.projects_i_own. Not understood, or not something a seed can show.",
+    "Whether the seed tries a condition of policy invites_read on public.invites: the conditions inside private.projects_i_own. Not understood, or not something a seed can show.",
+    "Whether the seed tries a condition of policy members_delete on public.project_members: the conditions inside private.projects_i_own. Not understood, or not something a seed can show.",
+    "Whether the seed tries a condition of policy tokens_read on public.project_tokens: the conditions inside private.projects_i_own. Not understood, or not something a seed can show.",
+    "Whether the seed tries a condition of policy tokens_revoke on public.project_tokens: the conditions inside private.projects_i_own. Not understood, or not something a seed can show.",
+    "Whether the seed tries a condition of policy runs_delete_old on public.runs: the conditions inside private.is_old_run, private.projects_i_own. Not understood, or not something a seed can show.",
+    "What dan does not get in public.invite_uses. The list of see-uses-dan holds all 1 records of the table, so nothing shows a limit. If dan must not see everything, add a record to the seed that dan must not see."
+  ],
+  "functionsNotTested": [],
+  "columnsNotMentioned": [
+    "approvals.at",
+    "approvals.by_name",
+    "invite_uses.used_at",
+    "invites.created_at",
+    "invites.used_at",
+    "project_members.joined_at",
+    "project_members.role",
+    "project_tokens.created_at",
+    "project_tokens.created_by_name",
+    "project_tokens.last_used_at",
+    "projects.created_at",
+    "promise_versions.file",
+    "promise_versions.first_seen_at",
+    "runs.branch",
+    "runs.broken",
+    "runs.commit_message",
+    "runs.commit_sha",
+    "runs.decision",
+    "runs.received_at",
+    "runs.report",
+    "runs.sent_with",
+    "runs.started_at"
+  ]
+}
