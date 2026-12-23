@@ -1,4 +1,4 @@
-import{A as e,B as t,C as n,D as r,E as i,F as a,H as o,I as s,L as c,M as l,N as u,O as d,P as f,R as ee,S as te,T as p,U as ne,V as re,W as ie,_ as ae,a as oe,b as se,c as m,d as ce,f as le,g as ue,h as de,i as h,j as g,k as _,l as v,m as et,n as y,o as tt,p as nt,r as rt,s as b,u as x,v as it,w as S,x as C,y as w,z as at}from"./world-g6hhV9RY.js";var T=`/parallax-preview/scene/`,E=e=>Number.isInteger(e)?`${e}.0`:String(e),D=e=>`vec3(${e.map(E).join(`,`)})`,O=`
+import{A as e,B as t,C as n,D as r,E as i,F as a,H as o,I as s,L as c,M as l,N as u,O as d,P as f,R as ee,S as te,T as p,U as ne,V as re,W as ie,_ as ae,a as oe,b as se,c as m,d as ce,f as le,g as ue,h as de,i as h,j as g,k as _,l as v,m as et,n as y,o as tt,p as nt,r as rt,s as b,u as x,v as it,w as S,x as C,y as w,z as at}from"./world-DF4woaDz.js";var T=`/parallax-preview/scene/`,E=e=>Number.isInteger(e)?`${e}.0`:String(e),D=e=>`vec3(${e.map(E).join(`,`)})`,O=`
 precision highp float; precision highp sampler2DArray;
 uniform sampler2D tLut; uniform float uOut; uniform float uExpo; uniform float uGrain; uniform float uSkyK; uniform float uLampK; uniform float uMist; uniform vec3 cameraPosition;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -75,11 +75,12 @@ ${A}
 in vec3 vP; in vec3 vL; in vec3 vN; in vec2 vLm; flat in int vMat; in vec4 vLight; in vec3 vO;
 uniform sampler2D tAmb; uniform sampler2D tLight; uniform vec3 uScale; uniform float uKind; uniform vec3 uLamp; uniform vec2 uLampHalf; uniform vec3 uTint; uniform float uShade;
 // Baked light is smooth and seen from a metre away: a bicubic lookup (four bilinear ones) leaves no texel steps on a wall.
-vec3 cubic(sampler2D t, vec2 uv) {
+// The level is given, not found: beside a jump in the lookup the card would pick a coarse one and draw the edge.
+vec3 cubic(sampler2D t, vec2 uv, float lod) {
   vec2 size = vec2(textureSize(t, 0)), p = uv * size - 0.5, i = floor(p), q = p - i;
   vec2 w0 = q * (-0.5 + q * (1.0 - 0.5 * q)), w1 = 1.0 + q * q * (-2.5 + 1.5 * q), w2 = q * (0.5 + q * (2.0 - 1.5 * q)), w3 = q * q * (-0.5 + 0.5 * q);
   vec2 s0 = w0 + w1, s1 = w2 + w3, t0 = (i - 0.5 + w1 / s0) / size, t1 = (i + 1.5 + w3 / s1) / size;
-  return (texture(t, vec2(t0.x, t0.y)).rgb * s0.x + texture(t, vec2(t1.x, t0.y)).rgb * s1.x) * s0.y + (texture(t, vec2(t0.x, t1.y)).rgb * s0.x + texture(t, vec2(t1.x, t1.y)).rgb * s1.x) * s1.y;
+  return (textureLod(t, vec2(t0.x, t0.y), lod).rgb * s0.x + textureLod(t, vec2(t1.x, t0.y), lod).rgb * s1.x) * s0.y + (textureLod(t, vec2(t0.x, t1.y), lod).rgb * s0.x + textureLod(t, vec2(t1.x, t1.y), lod).rgb * s1.x) * s1.y;
 }
 out vec4 fragColor;
 void main() {
@@ -89,24 +90,26 @@ void main() {
   vec3 N = normalize(vN), V = normalize(cameraPosition - vP);
   if (!gl_FrontFacing) N = -N;
   Surf s = surface(vMat, vP, N);
-  vec3 a = uKind == 1.0 ? cubic(tAmb, vLm) : texture(tAmb, vLm).rgb, l = uKind == 1.0 ? cubic(tLight, vLm) : texture(tLight, vLm).rgb;
+  vec3 q = vP - vO; vec2 lx = dFdx(vLm), ly = dFdy(vLm), qy = vec2(dFdx(q.y), dFdy(q.y)), qz = vec2(dFdx(q.z), dFdy(q.z)), tl = vec2(textureSize(tLight, 0));
+  float lod = max(0.0, 0.5 * log2(max(dot(lx * tl, lx * tl), dot(ly * tl, ly * tl)) + 1e-9));
+  vec3 a = uKind == 1.0 ? cubic(tAmb, vLm, lod) : texture(tAmb, vLm).rgb, l = uKind == 1.0 ? cubic(tLight, vLm, lod) : texture(tLight, vLm).rgb;
   vec3 amb = max(lightOf(a), 0.0) * uScale.x * uTint, lit = max(lightOf(l), 0.0) * uScale.y * uLampK;      // a bicubic lookup can dip below nothing beside a hard edge
   // In a room the eye reads into the shade: the dim end of the lamp's light is lifted a little.
   if (uKind == 1.0) lit = pow(lit, vec3(0.84)) * 1.15;
   // The page prints its headline over the west wall above the desk: there the wall stays dim, the pool lies below.
   bool dead = false;
   if (uShade > 0.5) {
-    vec3 q = vP - vO;
     // The end of the board's frame catches glare from the edge of the light map: it is drawn as dark as the board's own end.
     dead = q.x > -1.4895 && q.x < -1.44 && q.z < -4.0985 && q.z > -4.14 && q.y > 1.03 && q.y < 2.01;
     if (q.x < -1.44) {
       // On the wall just under the board the bake left smears. That strip takes the light of the clean wall below it.
       bool under = q.y > 0.9 && q.y < 1.075 && q.z < -2.08 && q.z > -4.14;
       if (under) {
-        float to = 0.88 - q.y;
-        vec2 dy = vec2(dFdx(q.y), dFdy(q.y)), dz = vec2(dFdx(q.z), dFdy(q.z)); float det = dy.x * dz.y - dy.y * dz.x;
-        if (abs(det) > 1e-12) lit = max(lightOf(cubic(tLight, vLm + (dFdx(vLm) * dz.y - dFdy(vLm) * dz.x) * (to / det))), 0.0) * uScale.y * uLampK;
-        if (uKind == 1.0) lit = pow(lit, vec3(0.84)) * 1.15;
+        float to = 0.88 - q.y, det = qy.x * qz.y - qy.y * qz.x;
+        if (abs(det) > 1e-12) {
+          vec3 clean = max(lightOf(cubic(tLight, vLm + (lx * qz.y - ly * qz.x) * (to / det), lod)), 0.0) * uScale.y * uLampK;
+          lit = mix(lit, pow(clean, vec3(0.84)) * 1.15, smoothstep(0.9, 0.95, q.y) * smoothstep(-2.08, -2.13, q.z));
+        }
       }
     }
     // The sliver of wall between the board's end and the corner lies at the edge of the light map and came out too bright.
