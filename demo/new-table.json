@@ -16,8 +16,8 @@
       "kind": "local",
       "dir": "known"
     },
-    "startedAt": "2026-12-24T17:48:26.730Z",
-    "finishedAt": "2026-12-24T17:48:37.737Z",
+    "startedAt": "2026-12-24T19:50:41.968Z",
+    "finishedAt": "2026-12-24T19:50:57.775Z",
     "promiseFile": {
       "version": 1,
       "app": "Applicant portal (sample)",
@@ -481,7 +481,7 @@
     "approval": {
       "hash": "738c29e8c4646ba8d6367c6527e8957ef071b9479aadda506a4e8f3bb90b64e6",
       "approvedBy": "Local test run, not a real owner",
-      "approvedAt": "2026-12-24T17:48:26.629Z"
+      "approvedAt": "2026-12-24T19:50:41.833Z"
     },
     "outcomes": [
       {
@@ -499,7 +499,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 1 row.",
-        "ms": 16
+        "ms": 18
       },
       {
         "promise": {
@@ -516,7 +516,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 1 row.",
-        "ms": 10
+        "ms": 11
       },
       {
         "promise": {
@@ -536,7 +536,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 200 with 0 rows, a trusted read shows the record is there, and its controls matched.",
-        "ms": 11,
+        "ms": 13,
         "record": "seen"
       },
       {
@@ -554,7 +554,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 1 row.",
-        "ms": 11
+        "ms": 13
       },
       {
         "promise": {
@@ -589,7 +589,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 2 rows.",
-        "ms": 5
+        "ms": 7
       },
       {
         "promise": {
@@ -606,7 +606,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 2 rows.",
-        "ms": 9
+        "ms": 11
       },
       {
         "promise": {
@@ -628,7 +628,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 401 with code 42501.",
-        "ms": 4
+        "ms": 5
       },
       {
         "promise": {
@@ -654,7 +654,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
-        "ms": 9,
+        "ms": 13,
         "list": {
           "extra": 0,
           "missing": 0
@@ -683,7 +683,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 2 rows, 2 promised: none extra, none missing.",
-        "ms": 10,
+        "ms": 13,
         "list": {
           "extra": 0,
           "missing": 0
@@ -711,7 +711,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
-        "ms": 10,
+        "ms": 12,
         "list": {
           "extra": 0,
           "missing": 0
@@ -741,7 +741,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 3 rows, 3 promised: none extra, none missing.",
-        "ms": 10,
+        "ms": 15,
         "list": {
           "extra": 0,
           "missing": 0
@@ -798,7 +798,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
-        "ms": 9,
+        "ms": 16,
         "list": {
           "extra": 0,
           "missing": 0
@@ -826,7 +826,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
-        "ms": 11,
+        "ms": 12,
         "list": {
           "extra": 0,
           "missing": 0
@@ -854,7 +854,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 200 with 1 row, 1 promised: none extra, none missing.",
-        "ms": 10,
+        "ms": 11,
         "list": {
           "extra": 0,
           "missing": 0
@@ -883,7 +883,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 200 with 0 rows, and its controls matched.",
-        "ms": 10,
+        "ms": 11,
         "list": {
           "extra": 0,
           "missing": 0
@@ -904,7 +904,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 201, and a trusted read shows the change.",
-        "ms": 10
+        "ms": 20
       },
       {
         "promise": {
@@ -925,7 +925,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 12
+        "ms": 11
       },
       {
         "promise": {
@@ -946,7 +946,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 10
+        "ms": 12
       },
       {
         "promise": {
@@ -984,7 +984,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 9
+        "ms": 11
       },
       {
         "promise": {
@@ -1005,7 +1005,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 8
+        "ms": 11
       },
       {
         "promise": {
@@ -1026,7 +1026,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 9
+        "ms": 11
       },
       {
         "promise": {
@@ -1047,7 +1047,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 9
+        "ms": 14
       },
       {
         "promise": {
@@ -1064,7 +1064,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the change.",
-        "ms": 11
+        "ms": 17
       },
       {
         "promise": {
@@ -1084,7 +1084,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 9
+        "ms": 11
       },
       {
         "promise": {
@@ -1104,7 +1104,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 8
+        "ms": 11
       },
       {
         "promise": {
@@ -1124,7 +1124,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 8
+        "ms": 12
       },
       {
         "promise": {
@@ -1145,7 +1145,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 403 with code 42501.",
-        "ms": 14
+        "ms": 11
       },
       {
         "promise": {
@@ -1162,7 +1162,7 @@
         "observed": "allowed",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the change.",
-        "ms": 10
+        "ms": 12
       },
       {
         "promise": {
@@ -1183,7 +1183,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 8
+        "ms": 10
       },
       {
         "promise": {
@@ -1204,7 +1204,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 9
+        "ms": 10
       },
       {
         "promise": {
@@ -1265,7 +1265,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 12
+        "ms": 9
       },
       {
         "promise": {
@@ -1285,7 +1285,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 9
+        "ms": 10
       },
       {
         "promise": {
@@ -1306,7 +1306,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through. Each of the 2 records was also tried alone.",
-        "ms": 9
+        "ms": 11
       }
     ],
     "alsoTried": [
@@ -1325,7 +1325,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 200 with 0 rows, while a trusted read shows records in application_shares that are not newcomer's own.",
-        "ms": 11,
+        "ms": 17,
         "record": "seen"
       },
       {
@@ -1361,7 +1361,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 200 with 0 rows, while a trusted read shows records in income_entries that are not newcomer's own.",
-        "ms": 10,
+        "ms": 12,
         "record": "seen"
       },
       {
@@ -1383,7 +1383,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 15
+        "ms": 14
       },
       {
         "promise": {
@@ -1404,7 +1404,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 11
+        "ms": 12
       },
       {
         "promise": {
@@ -1425,7 +1425,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 9
+        "ms": 12
       },
       {
         "promise": {
@@ -1467,7 +1467,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 10
+        "ms": 32
       },
       {
         "promise": {
@@ -1487,7 +1487,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 11
+        "ms": 14
       },
       {
         "promise": {
@@ -1507,7 +1507,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 9
+        "ms": 12
       },
       {
         "promise": {
@@ -1527,7 +1527,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204, and a trusted read shows the records unchanged.",
-        "ms": 9
+        "ms": 13
       },
       {
         "promise": {
@@ -1548,7 +1548,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204. A trusted read shows the records this promise watches unchanged. Other records were written: the caller's own, or one that neither the witness nor the watch on other people's records covers.",
-        "ms": 11
+        "ms": 13
       },
       {
         "promise": {
@@ -1568,7 +1568,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 204. A trusted read shows the records this promise watches unchanged. Other records were written: the caller's own, or one that neither the witness nor the watch on other people's records covers.",
-        "ms": 11
+        "ms": 13
       },
       {
         "promise": {
@@ -1586,7 +1586,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 12
+        "ms": 13
       },
       {
         "promise": {
@@ -1604,7 +1604,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 11
+        "ms": 15
       },
       {
         "promise": {
@@ -1640,7 +1640,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 10
+        "ms": 11
       },
       {
         "promise": {
@@ -1658,7 +1658,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 10
+        "ms": 24
       },
       {
         "promise": {
@@ -1676,7 +1676,7 @@
         "observed": "denied",
         "matched": true,
         "why": "Answered 409 with code WRITE_CONFLICT, nothing was written, and the paired allowed write went through.",
-        "ms": 10
+        "ms": 16
       }
     ],
     "lint": [],
@@ -1788,6 +1788,8 @@
           "application_id",
           "user_id"
         ],
+        "stamps": [],
+        "choices": {},
         "records": 1
       },
       {
@@ -1848,6 +1850,12 @@
         "keys": [
           "application_id"
         ],
+        "stamps": [],
+        "choices": {
+          "status": [
+            "submitted"
+          ]
+        },
         "records": 5
       },
       {
@@ -1884,6 +1892,8 @@
         "keys": [
           "flat_id"
         ],
+        "stamps": [],
+        "choices": {},
         "records": 2
       },
       {
@@ -1921,6 +1931,8 @@
         "keys": [
           "entry_id"
         ],
+        "stamps": [],
+        "choices": {},
         "records": 5
       },
       {
@@ -1957,6 +1969,8 @@
         "keys": [
           "message_id"
         ],
+        "stamps": [],
+        "choices": {},
         "records": 0
       }
     ],
@@ -1967,7 +1981,7 @@
         "20261222000002_sharing",
         "20261222000003_sharing_fix",
         "20270101000000_case",
-        "__reset_20261224174826__"
+        "__reset_20261224195041__"
       ]
     },
     "fingerprintAfter": {
@@ -1977,7 +1991,7 @@
         "20261222000002_sharing",
         "20261222000003_sharing_fix",
         "20270101000000_case",
-        "__reset_20261224174826__"
+        "__reset_20261224195041__"
       ]
     }
   },
@@ -1986,6 +2000,7 @@
     "Server code with privileged access, including staff screens and code that signs as service_role.",
     "Calls to database functions with arguments that no promise names, and what a function does outside this database. A function counts as tried with one allowed and one refused call for each kind of caller.",
     "What an error message of a function says. Only its code is read, so a message that gives something away is not seen.",
+    "What an error tells. \"Already exists\" says that somebody else holds such a record, for every column that must be unique.",
     "Sequences, and tables outside the app's own schemas. \"No record changed\" is about the app's tables.",
     "Business logic, caching, pooled connections, mixed-up sessions and timing.",
     "Writes are covered for each table, operation and kind of caller, not for every caller and every record. Only writes and lists with no filter are also tried as the other callers.",
